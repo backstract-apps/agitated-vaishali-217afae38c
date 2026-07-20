@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: agitated-vaishali-217afae38c-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-1-backstractelb-f1e2c4-coll-d141b573bea140eda05c6f5e3d426ace/ # e.g. /infallible-naveen-... agitated-vaishali-217afae38c/
+  scaleTargetRef:
+    name: agitated-vaishali-217afae38c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: agitated-vaishali-217afae38c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
